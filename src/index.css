@@ -1,0 +1,47 @@
+@import "tailwindcss";
+/* Improve contrast for modal inputs/selects */
+.dark-modal select,
+.dark-modal input[type="text"],
+.dark-modal input[type="search"],
+.dark-modal input[type="email"],
+.dark-modal input[type="password"] {
+	color: #fff;
+	background-color: rgba(0,0,0,0.8);
+}
+
+/* Try to influence the dropdown list appearance for some browsers */
+.dark-modal select option {
+	color: #fff;
+	background-color: #000;
+}
+
+/* Prevent Safari/iOS default light select rendering as much as possible */
+.dark-modal select:focus {
+	outline: none;
+	box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.7);
+}
+
+/* Dark, thin scrollbar for sidebar project list */
+.nice-scrollbar { scroll-behavior: auto; }
+/* Firefox-only support rules */
+@supports (scrollbar-color: auto) {
+	.nice-scrollbar {
+		scrollbar-width: thin;
+		scrollbar-color: #475569 transparent; /* thumb, track */
+	}
+}
+.nice-scrollbar::-webkit-scrollbar {
+	width: 8px;
+}
+.nice-scrollbar::-webkit-scrollbar-track {
+	background: transparent;
+}
+.nice-scrollbar::-webkit-scrollbar-thumb {
+	background-color: #475569; /* slate-600 */
+	border-radius: 9999px;
+	border: 2px solid transparent;
+	background-clip: padding-box;
+}
+.nice-scrollbar::-webkit-scrollbar-thumb:hover {
+	background-color: #64748b; /* slate-500 */
+}
